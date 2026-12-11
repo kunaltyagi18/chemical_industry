@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 390" fill="none">
+  <defs>
+    <radialGradient id="haze">
+      <stop stop-color="#b9d5fc" stop-opacity=".27"/>
+      <stop offset=".53" stop-color="#9ebde7" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#9ebde7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wisp" x1="74" y1="299" x2="544" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bad5fa" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#bad5fa" stop-opacity=".38"/>
+      <stop offset=".48" stop-color="#deecff" stop-opacity=".58"/>
+      <stop offset=".74" stop-color="#c3dcff" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#bad5fa" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="swell" x="-18%" y="-28%" width="136%" height="156%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .022" numOctaves="3" seed="19" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="82" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="curl" x="-18%" y="-25%" width="136%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".017 .026" numOctaves="3" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="37" xChannelSelector="B" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <path id="ribbon" d="M55 295c65 8 108-54 160-67 57-15 67 34 125 17 48-14 70-72 47-98-28-31-84-3-67 29 19 35 117 9 153-33 29-35 5-57-26-74"/>
+  </defs>
+  <ellipse cx="315" cy="195" rx="259" ry="146" fill="url(#haze)" transform="rotate(-19 315 195)"/>
+  <g stroke="url(#wisp)" stroke-linecap="round" filter="url(#swell)" opacity=".78">
+    <use href="#ribbon" stroke-width="54"/>
+    <path d="M85 280c86 14 109-82 185-75 92 9 129 11 187-36 37-30 38-65 77-73" stroke-width="30"/>
+  </g>
+  <g stroke="url(#wisp)" stroke-linecap="round" filter="url(#curl)" opacity=".74">
+    <use href="#ribbon" stroke-width="9"/>
+    <path d="M83 293c42-1 77-42 120-63 51-24 80 12 130 4 43-7 70-56 46-74-21-16-57 5-44 16 16 14 90-7 122-37 17-16 31-49-1-64" stroke-width="5"/>
+    <path d="M131 285c45-72 113-46 147-64 26-14 23-56 47-78 22-20 56-23 83-28 38-7 72-45 56-70" stroke-width="4"/>
+  </g>
+</svg>
