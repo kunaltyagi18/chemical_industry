@@ -650,29 +650,22 @@ h3 { font-size: 1.19rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.
   :root { --nav-height: 3.9rem; }
   .site-width { width: calc(100% - 2rem); }
   .why { width: calc(100% - 2rem); }
+  .topbar { background-color: #101216; }
   .topbar-inner { gap: 0.35rem; font-size: 0.73rem; }
   .topbar-contact { gap: 0; }
   .topbar-contact a:first-child { display: none; }
+  .site-header { background-color: #191c20; }
+  .hero { margin-top: 0; }
   .hero-inner {
     justify-content: flex-start;
-    min-height: 100svh;
+    min-height: max(calc(100svh - var(--nav-height) + clamp(1.6rem, 6vw, 2.5rem)), clamp(33rem, 110vw, 40rem));
     gap: clamp(0.7rem, 2.5vw, 1.1rem);
-    padding-block: calc(var(--chrome) + clamp(0.9rem, 4vw, 1.4rem)) 1.15rem;
+    padding-block: clamp(1.25rem, 4.8vw, 1.75rem) 1.15rem;
   }
   .hero-content { max-width: 30rem; }
   .hero h1 { font-size: clamp(2.11rem, 9.8vw, 3.85rem); }
-  .hero-overlay { background: linear-gradient(180deg, #101216c9, transparent var(--chrome)); }
-  .hero-media {
-    position: relative;
-    z-index: 0;
-    inset: auto;
-    flex: 1 1 clamp(10rem, min(65vw, calc(100svh - 24rem)), 19rem);
-    min-height: 10rem;
-    max-height: min(82vw, 23rem);
-    margin-inline: -1rem;
-    mask-image: linear-gradient(180deg, transparent, #000 12% 90%, transparent);
-  }
-  .hero-media img, .hero-canvas { object-position: center 58%; }
+  .hero-overlay { background: linear-gradient(180deg, #101517c4, #111617b8 34%, #10141694 48%, transparent 72%, #131616a8 100%); }
+  .hero-media img, .hero-canvas { object-position: 42% bottom; }
   .hero-eyebrow { gap: 0.6rem; margin-bottom: 0.75rem; }
   .hero-eyebrow::before { width: 1.45rem; }
   .hero-description { margin-top: 0.85rem; font-size: clamp(0.86rem, 3.8vw, 1.02rem); line-height: 1.5; }

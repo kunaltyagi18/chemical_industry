@@ -3,7 +3,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const sceneWidth = 1672;
 const sceneHeight = 941;
-const mobileCrop = { left: 727, sourceWidth: 925, width: 720, height: 732 };
+const mobileCrop = { left: 727, sourceWidth: 925, width: 720, artworkHeight: 732, height: 1280 };
 
 // Crop positions of the four silhouettes in the original photograph, back to front.
 const pieces = [
@@ -28,6 +28,8 @@ export function setupHeroScene(hero: HTMLElement, compact: boolean) {
   const height = compact ? mobileCrop.height : sceneHeight;
   const scale = compact ? width / mobileCrop.sourceWidth : 1;
   const offsetX = compact ? -mobileCrop.left * scale : 0;
+  const offsetY = compact ? height - mobileCrop.artworkHeight : 0;
+  const header = compact ? document.querySelector<HTMLElement>(".site-header") : null;
   canvas.width = width;
   canvas.height = height;
 
@@ -43,7 +45,7 @@ export function setupHeroScene(hero: HTMLElement, compact: boolean) {
   const trigger = ScrollTrigger.create({
     trigger: hero,
     animation,
-    start: "top top",
+    start: () => header ? `top ${header.offsetHeight}px` : "top top",
     end: () => {
       const distance = compact
         ? gsap.utils.clamp(250, 390, hero.offsetHeight * 0.48)
@@ -74,7 +76,7 @@ export function setupHeroScene(hero: HTMLElement, compact: boolean) {
       context.drawImage(plate, 0, 0, width, height);
 
       context.save();
-      context.setTransform(scale, 0, 0, scale, offsetX, 0);
+      context.setTransform(scale, 0, 0, scale, offsetX, offsetY);
       pieces.forEach((piece, index) => {
         if (progress <= piece.start) return;
 
@@ -95,11 +97,11 @@ export function setupHeroScene(hero: HTMLElement, compact: boolean) {
         context.restore();
 
         context.save();
-        const lift = base + 54;
+        const lift = base + 54 + offsetY / scale;
         context.translate(center + piece.drift * remaining, base - lift * remaining);
         context.rotate(piece.tilt * remaining);
-        const scale = 1 - 0.1 * remaining;
-        context.scale(scale, scale);
+        const pieceScale = 1 - 0.1 * remaining;
+        context.scale(pieceScale, pieceScale);
         context.drawImage(images[index], -piece.width / 2, -piece.height, piece.width, piece.height);
         context.restore();
       });
