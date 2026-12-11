@@ -78,16 +78,32 @@ export default function Home() {
               </div>
             </div>
             <div className="hero-bottom">
-              <ul className="hero-badges" aria-label="Explore our offering">
-                {heroBadges.map(({ label, href, icon: Icon }) => (
-                  <li key={href}><a href={href}><Icon aria-hidden="true" /> <span>{label}</span></a></li>
-                ))}
-              </ul>
               <div className="hero-foot">
                 <a href="#about" className="hero-scroll"><ArrowDown size={15} aria-hidden="true" /> About the company</a>
                 <span className="hero-credit">Illustrative laboratory photograph</span>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="feature-band" aria-label="Explore our services">
+          <div className="site-width feature-band-inner">
+            <Image
+              className="feature-band-image"
+              src="/images/feature-showcase-band.webp"
+              alt=""
+              width={2172}
+              height={280}
+              sizes="(max-width: 800px) calc(100vw - 3rem), min(79rem, calc(100vw - 7.5rem))"
+            />
+            <nav className="feature-band-links" aria-label="Explore key areas">
+              {heroBadges.map(({ label, href, icon: Icon }) => (
+                <a href={href} key={href} aria-label={label}>
+                  <Icon className="feature-band-icon" aria-hidden="true" />
+                  <span>{label}</span>
+                </a>
+              ))}
+            </nav>
           </div>
         </section>
 

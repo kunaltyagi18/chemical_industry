@@ -151,32 +151,6 @@ h3 { font-size: 1.19rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.
 .hero-primary:hover { background: #00768b; box-shadow: 0 5px 18px #06212d64; }
 .hero-secondary { border-color: #d9e9f4d6; background: #101f2d27; color: #fff; }
 .hero-secondary:hover { border-color: #fff; background: #d4eef421; }
-.hero-badges {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.hero-badges::before, .hero-badges::after { content: ""; height: 1px; flex: 1 1 1rem; background: #c5d8e565; }
-.hero-badges li + li { border-inline-start: 1px solid #c5d8e587; }
-.hero-badges a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(0.55rem, 1.3vw, 1.2rem);
-  padding: 0.12rem clamp(0.9rem, 3.2vw, 3.1rem);
-  min-height: 2.45rem;
-  color: #f1f7fc;
-  text-align: center;
-  font-size: clamp(0.76rem, 1.14vw, 1rem);
-  font-weight: 710;
-  line-height: 1.28;
-  transition: color 200ms ease;
-}
-.hero-badges a:hover { color: #a3e9f2; }
-.hero-badges svg { flex: none; width: clamp(1.32rem, 2.5vw, 2.24rem); height: auto; stroke-width: 1.6; }
 .hero-foot {
   display: flex;
   justify-content: space-between;
@@ -189,6 +163,16 @@ h3 { font-size: 1.19rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.
 .hero-scroll svg { flex: none; }
 .hero-scroll:hover { color: #a3e9f2; }
 .hero-credit { color: #c7d5e1; font-size: 0.73rem; text-align: end; }
+
+.feature-band { padding-block: clamp(0.7rem, 1.4vw, 1.1rem); background: #f5f7fa; border-bottom: 1px solid #e7ebf0; }
+.feature-band-inner { position: relative; isolation: isolate; aspect-ratio: 7.757 / 1; overflow: hidden; background: #08243f; }
+.feature-band-image { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; object-fit: cover; }
+.feature-band-links { position: absolute; inset: 0; display: grid; grid-template-columns: 36.5% 29.2% 34.3%; }
+.feature-band-links a { display: grid; place-items: center; min-width: 0; color: transparent; transition: background 240ms ease; }
+.feature-band-links a:is(:hover,:focus-visible) { background: #c8eaff12; }
+.feature-band-links a:focus-visible { outline-offset: -0.3rem; }
+.feature-band-links a > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.feature-band-icon { display: none; }
 
 .range-band { background: linear-gradient(180deg, #f4f8fd, #fbfcfe); padding-block: clamp(1.15rem, 2.5vw, 2.2rem); border-block: 1px solid #e7eef6; }
 .range-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.55rem, 1.6vw, 1.3rem); }
@@ -702,9 +686,26 @@ h3 { font-size: 1.19rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.
   .hero-description { margin-top: 0.85rem; }
   .hero-buttons { gap: 0.6rem; margin-top: 1.13rem; }
   .hero-buttons .button { min-height: 2.7rem; padding-inline: 0.73rem; font-size: 0.81rem; }
-  .hero-badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
-  .hero-badges::before, .hero-badges::after { display: none; }
-  .hero-badges a { min-height: 3.55rem; padding-inline: 0.29rem; flex-direction: column; gap: 0.33rem; font-size: 0.69rem; }
+  .feature-band { padding-block: 0.8rem; }
+  .feature-band-inner { aspect-ratio: auto; overflow: visible; background: transparent; }
+  .feature-band-image { display: none; }
+  .feature-band-links { position: static; grid-template-columns: minmax(0, 1fr); }
+  .feature-band-links a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.8rem;
+    min-height: 3.55rem;
+    padding: 0.55rem 0.2rem;
+    color: #172f4e;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .feature-band-links a + a { border-top: 1px solid #d9e1eb; }
+  .feature-band-links a:is(:hover,:focus-visible) { background: #eaf0f7; }
+  .feature-band-links a > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+  .feature-band-icon { display: block; flex: 0 0 auto; width: 1.55rem; height: 1.55rem; color: #285899; stroke-width: 1.8; }
   .hero-foot a, .hero-credit { font-size: 0.71rem; }
   .range-grid { grid-template-columns: minmax(0, 1fr); }
   .range-grid > a { min-height: 4.35rem; gap: 0.7rem; }
