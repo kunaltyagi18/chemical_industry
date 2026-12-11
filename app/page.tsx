@@ -37,16 +37,6 @@ export default function Home() {
       <Header />
       <main id="main" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-media" aria-hidden="true">
-            <picture className="hero-static-picture">
-              <source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" srcSet="/images/hero-lab-mobile-plate.webp" />
-              <source media="(max-width: 640px)" srcSet="/images/hero-lab-mobile.webp" />
-              <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/hero-lab-plate.webp" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/hero-lab.webp" alt="" width={1672} height={941} fetchPriority="high" />
-            </picture>
-            <canvas className="hero-canvas" width={1672} height={941} />
-          </div>
           <div className="hero-overlay" />
           <div className="site-width hero-inner">
             <div className="hero-content">
@@ -61,6 +51,16 @@ export default function Home() {
                 <a className="button hero-primary" href="#products">Explore Our Products <ArrowRight size={17} aria-hidden="true" /></a>
                 <a className="button hero-secondary" href="#contact">Request a Quote</a>
               </div>
+            </div>
+            <div className="hero-media" aria-hidden="true">
+              <picture className="hero-static-picture">
+                <source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" srcSet="/images/hero-lab-mobile-plate.webp" />
+                <source media="(max-width: 640px)" srcSet="/images/hero-lab-mobile.webp" />
+                <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/hero-lab-plate.webp" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/hero-lab.webp" alt="" width={1672} height={941} fetchPriority="high" />
+              </picture>
+              <canvas className="hero-canvas" width={1672} height={941} />
             </div>
             <div className="hero-bottom">
               <div className="hero-foot">

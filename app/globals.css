@@ -105,7 +105,6 @@ h3 { font-size: 1.19rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.
     linear-gradient(0deg, #171717d9 0%, #19191942 15%, transparent 40%);
 }
 .hero-inner {
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -654,22 +653,33 @@ h3 { font-size: 1.19rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.
   .topbar-inner { gap: 0.35rem; font-size: 0.73rem; }
   .topbar-contact { gap: 0; }
   .topbar-contact a:first-child { display: none; }
-  .hero { --hero-art-height: clamp(15.5rem, 74vw, 21rem); }
   .hero-inner {
-    min-height: max(37rem, 100svh);
-    gap: clamp(1.15rem, 4vw, 2rem);
-    padding-block: calc(var(--hero-art-height) - 0.5rem) 1.35rem;
+    justify-content: flex-start;
+    min-height: 100svh;
+    gap: clamp(0.7rem, 2.5vw, 1.1rem);
+    padding-block: calc(var(--chrome) + clamp(0.9rem, 4vw, 1.4rem)) 1.15rem;
   }
   .hero-content { max-width: 30rem; }
   .hero h1 { font-size: clamp(2.11rem, 9.8vw, 3.85rem); }
   .hero-overlay { background: linear-gradient(180deg, #101216c9, transparent var(--chrome)); }
-  .hero-media { inset: 0 0 auto; height: var(--hero-art-height); mask-image: linear-gradient(#000 0% 77%, transparent 100%); }
-  .hero-media img, .hero-canvas { object-position: center 56%; }
+  .hero-media {
+    position: relative;
+    z-index: 0;
+    inset: auto;
+    flex: 1 1 clamp(10rem, min(65vw, calc(100svh - 24rem)), 19rem);
+    min-height: 10rem;
+    max-height: min(82vw, 23rem);
+    margin-inline: -1rem;
+    mask-image: linear-gradient(180deg, transparent, #000 12% 90%, transparent);
+  }
+  .hero-media img, .hero-canvas { object-position: center 58%; }
   .hero-eyebrow { gap: 0.6rem; margin-bottom: 0.75rem; }
   .hero-eyebrow::before { width: 1.45rem; }
-  .hero-description { margin-top: 0.85rem; }
+  .hero-description { margin-top: 0.85rem; font-size: clamp(0.86rem, 3.8vw, 1.02rem); line-height: 1.5; }
   .hero-buttons { gap: 0.6rem; margin-top: 1.13rem; }
   .hero-buttons .button { min-height: 2.7rem; padding-inline: 0.73rem; font-size: 0.81rem; }
+  .hero-bottom { margin-top: auto; }
+  .hero-foot { margin-top: 0; }
   .why-benefits { grid-template-columns: minmax(0, 1fr); gap: 0.74rem; }
   .why-stats strong { font-size: clamp(2.05rem, 10vw, 3.55rem); }
   .hero-foot a, .hero-credit { font-size: 0.71rem; }
@@ -718,6 +728,8 @@ h3 { font-size: 1.19rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.
 @media (max-width: 340px) {
   .topbar-hours { letter-spacing: -0.03em; }
   .topbar-hours svg { display: none; }
+  .hero-buttons { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 0.45rem; }
+  .hero-buttons .button { width: 100%; gap: 0.35rem; padding-inline: 0.36rem; font-size: 0.77rem; }
   .hero-credit { max-width: 7rem; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); }
 }
