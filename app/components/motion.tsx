@@ -5,11 +5,17 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
+import { setupHeroScene } from "./hero-scene";
 
 export function Motion() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger, SplitText);
     const media = gsap.matchMedia();
+
+    media.add("(min-width: 960px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+      const hero = document.querySelector<HTMLElement>(".hero");
+      if (hero) return setupHeroScene(hero);
+    });
 
     media.add("(prefers-reduced-motion: no-preference)", (context) => {
       const lenis = new Lenis({ lerp: 0.11, smoothWheel: true });
@@ -112,19 +118,32 @@ export function Motion() {
         if (photo) reveal.from(photo, { scale: 1.13, duration: 1.08, clearProps: "transform" }, 0);
       }
 
-      gsap.to("[data-parallax]", {
-        yPercent: 9,
-        ease: "none",
-        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
+      const counters = gsap.utils.toArray<HTMLElement>("[data-count-up] [data-count]");
+      counters.forEach((counter) => {
+        const target = Number(counter.dataset.count);
+        const count = { value: 0 };
+        gsap.fromTo(count, { value: 0 }, {
+          value: target,
+          duration: 1.35,
+          ease: "power2.out",
+          snap: { value: 1 },
+          onUpdate: () => { counter.textContent = Math.round(count.value).toLocaleString("en-US"); },
+          scrollTrigger: { trigger: counter.closest("[data-count-up]"), start: "top 82%", once: true },
+        });
       });
 
-      gsap.fromTo("[data-drift]", { yPercent: -7 }, {
-        yPercent: 7,
-        ease: "none",
-        scrollTrigger: { trigger: ".enquiry-band", start: "top bottom", end: "bottom top", scrub: true },
+      const galleryGrid = document.querySelector<HTMLElement>(".product-gallery-grid");
+      let galleryHeight = galleryGrid?.offsetHeight;
+      const galleryObserver = new ResizeObserver(() => {
+        const height = galleryGrid?.offsetHeight;
+        if (height === galleryHeight) return;
+        galleryHeight = height;
+        ScrollTrigger.refresh(true);
       });
+      if (galleryGrid) galleryObserver.observe(galleryGrid);
 
       return () => {
+        galleryObserver.disconnect();
         window.removeEventListener("click", followAnchor);
         window.removeEventListener("popstate", stopSmoothScroll);
         splits.forEach((split) => split.revert());

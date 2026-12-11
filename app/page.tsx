@@ -1,15 +1,15 @@
 import Image from "next/image";
 import {
-  ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Boxes, ChevronRight, CircleCheck, CircleHelp, Clock3,
-  Diamond, Factory, FlaskConical, Headset, Layers, Mail, MapPin, MessageSquareText, Mountain, Phone, Plus, Shapes,
+  ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, ChevronRight, CircleCheck, CircleHelp, Clock3,
+  Diamond, FlaskConical, Mail, MapPin, Mountain, Phone, Plus, Shapes,
 } from "lucide-react";
 import { Brand } from "./components/brand";
-import { Catalog, CatalogLink, FeaturedProducts, ProductEnquiry } from "./components/catalog";
+import { CatalogLink, FeaturedProducts, ProductEnquiry, ProductGallery } from "./components/catalog";
 import { EnquiryForm } from "./components/enquiry-form";
+import { EnquiryRing } from "./components/enquiry-ring";
 import { Header } from "./components/header";
-import { HeroSmoke } from "./components/hero-smoke";
 import { Motion } from "./components/motion";
-import { company, faqs, mapDirections, mapEmbed, products } from "./content";
+import { additionalProducts, company, faqs, groups, mapDirections, mapEmbed, products } from "./content";
 
 const industries = [
   { name: "Paints", image: "/images/featured-coatings.webp", position: "center 61%" },
@@ -24,28 +24,11 @@ const rangeBadges = [
   { group: "Additives & fillers", description: "Stearates, whiteners and fillers", icon: Shapes },
 ] as const;
 
-const heroBadges = [
-  { label: "Diverse Product Range", href: "#products", icon: Layers },
-  { label: "Industrial Applications", href: "#applications", icon: Factory },
-  { label: "Product Enquiry Support", href: "#contact", icon: Headset },
-] as const;
-
 const benefits = [
-  { title: "A broad product range", body: "Source mineral powders, industrial chemicals, and specialty additives from one trading company.", icon: Boxes },
-  { title: "Options by grade", body: "Discuss the material and grade you need, including anatase and rutile titanium dioxide.", icon: FlaskConical },
-  { title: "Direct enquiries", body: "Contact our Delhi office by phone or email to discuss your product requirements.", icon: MessageSquareText },
-] as const;
-
-const applications = [
-  { heading: "Paints and coatings", product: "Titanium Dioxide", body: "Ask about the anatase and rutile grades listed for paint applications.", image: "/images/application-coatings.webp", alt: "Illustrative industrial paint mixing vessels" },
-  { heading: "U.F. moulding powders", product: "Barytes Powder", body: "Barytes powder is listed for U.F. moulding powders. Enquire with the grade you need.", image: "/images/barytes.webp", alt: "Illustrative barytes fragments and fine powder" },
-  { heading: "EVA and PVC masterbatch", product: "Zinc Stearate", body: "Zinc Stearate SPL is listed for EVA formulations and transparent PVC masterbatches.", image: "/images/application-rubber.webp", alt: "Illustrative industrial rollers processing a sheet" },
-] as const;
-
-const enquirySteps = [
-  { title: "Choose a material", body: "Start with a product in the catalogue or tell us about the material you’re sourcing.", image: "/images/enquiry-choose-material.webp", alt: "Illustrative view of mineral samples being compared" },
-  { title: "Share the requirements", body: "Add the grade, quantity, and intended application, along with your contact details.", image: "/images/enquiry-share-requirements.webp", alt: "Illustrative view of procurement notes beside a material sample" },
-  { title: "Send your enquiry", body: "Open the email draft from the form, review the details, and send it to our Delhi office.", image: "/images/enquiry-send.webp", alt: "Illustrative view of a buyer preparing an email on a laptop" },
+  "Mineral powders, industrial chemicals, and specialty additives",
+  "Listed applications across paints, masterbatch, EVA rubber, and U.F.I.",
+  "Anatase and rutile titanium dioxide grades listed",
+  "Direct contact with our Delhi office",
 ] as const;
 
 export default function Home() {
@@ -54,15 +37,16 @@ export default function Home() {
       <Header />
       <main id="main" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-media" data-parallax aria-hidden="true">
-            <picture>
-              <source media="(max-width: 640px)" srcSet="/images/laboratory-hero-mobile.webp" />
+          <div className="hero-media" aria-hidden="true">
+            <picture className="hero-static-picture">
+              <source media="(min-width: 960px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)" srcSet="/images/hero-lab-plate.webp" />
+              <source media="(max-width: 640px)" srcSet="/images/hero-lab-mobile.webp" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/laboratory-hero.webp" alt="" width={1672} height={941} fetchPriority="high" />
+              <img src="/images/hero-lab.webp" alt="" width={1672} height={941} fetchPriority="high" />
             </picture>
+            <canvas className="hero-canvas" width={1672} height={941} />
           </div>
           <div className="hero-overlay" />
-          <HeroSmoke />
           <div className="site-width hero-inner">
             <div className="hero-content">
               <p className="eyebrow eyebrow--light hero-eyebrow">Industrial Chemicals &amp; Minerals</p>
@@ -80,30 +64,9 @@ export default function Home() {
             <div className="hero-bottom">
               <div className="hero-foot">
                 <a href="#about" className="hero-scroll"><ArrowDown size={15} aria-hidden="true" /> About the company</a>
-                <span className="hero-credit">Illustrative laboratory photograph</span>
+                <span className="hero-credit">Illustrative material samples</span>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="feature-band" aria-label="Explore our services">
-          <div className="site-width feature-band-inner">
-            <Image
-              className="feature-band-image"
-              src="/images/feature-showcase-band.webp"
-              alt=""
-              width={2172}
-              height={280}
-              sizes="(max-width: 800px) calc(100vw - 3rem), min(79rem, calc(100vw - 7.5rem))"
-            />
-            <nav className="feature-band-links" aria-label="Explore key areas">
-              {heroBadges.map(({ label, href, icon: Icon }) => (
-                <a href={href} key={href} aria-label={label}>
-                  <Icon className="feature-band-icon" aria-hidden="true" />
-                  <span>{label}</span>
-                </a>
-              ))}
-            </nav>
           </div>
         </section>
 
@@ -157,9 +120,9 @@ export default function Home() {
           </div>
         </div>
 
-        <section className="section product-section" id="products" aria-labelledby="products-heading">
+        <section className="section product-gallery" id="products" aria-labelledby="products-heading">
           <div className="site-width">
-            <Catalog />
+            <ProductGallery />
           </div>
         </section>
 
@@ -193,13 +156,14 @@ export default function Home() {
           <div className="why-content">
             <p className="section-kicker" data-reveal><Diamond aria-hidden="true" size={15} /> Why choose us</p>
             <h2 id="why-heading" data-reveal-heading="section">Work directly with our Delhi office</h2>
-            <div className="benefits-grid">
-              {benefits.map(({ title, body, icon: Icon }) => (
-                <article className="benefit" key={title} data-reveal>
-                  <span className="icon-box"><Icon size={23} aria-hidden="true" /></span>
-                  <div><h3>{title}</h3><p>{body}</p></div>
-                </article>
-              ))}
+            <p className="why-description" data-reveal>P.C. Chemicals &amp; Minerals lists a broad range of materials for manufacturing applications, with enquiries handled from its Delhi office.</p>
+            <ul className="why-benefits">
+              {benefits.map((benefit) => <li key={benefit} data-reveal><CircleCheck aria-hidden="true" size={19} /> {benefit}</li>)}
+            </ul>
+            <div className="why-stats" data-count-up>
+              <div><strong data-count={products.length + additionalProducts.length}>{products.length + additionalProducts.length}</strong><span>Materials listed</span></div>
+              <div><strong data-count={groups.length - 1}>{groups.length - 1}</strong><span>Product groups</span></div>
+              <div><strong data-count={industries.length}>{industries.length}</strong><span>Industries listed</span></div>
             </div>
           </div>
           <figure className="why-figure">
@@ -213,67 +177,16 @@ export default function Home() {
               <div className="why-sample image-shine" data-mask="right" data-mask-delay="0.18">
                 <Image src="/images/why-sample.webp" alt="Illustrative mineral samples being inspected" fill sizes="(max-width: 800px) 45vw, 340px" />
               </div>
-              <a href="#contact" className="why-enquire" data-reveal><ArrowUpRight size={24} aria-hidden="true" /><span>Enquire</span></a>
+              <EnquiryRing placement="why" />
             </div>
             <figcaption>Company packaging and illustrative industrial imagery.</figcaption>
           </figure>
-        </section>
-
-        <section className="section applications" id="applications" aria-labelledby="applications-heading">
-          <div className="site-width">
-            <div className="secondary-heading">
-              <p className="section-kicker" data-reveal><Diamond aria-hidden="true" size={15} /> Material applications</p>
-              <h2 id="applications-heading" data-reveal-heading="section">Find materials by application</h2>
-            </div>
-            <div className="application-grid">
-              {applications.map(({ heading, product, body, image, alt }) => (
-                <article className="application-card" key={product} data-reveal="industry">
-                  <div className="application-image image-shine">
-                    <Image src={image} alt={alt} fill sizes="(max-width: 640px) 92vw, (max-width: 900px) 45vw, 410px" />
-                  </div>
-                  <div className="application-copy">
-                    <p>{product}</p>
-                    <h3>{heading}</h3>
-                    <p>{body}</p>
-                    <ProductEnquiry product={product} className="application-link" label={`Enquire about ${product} for ${heading}`}>
-                      Enquire about this material <ArrowUpRight size={16} aria-hidden="true" />
-                    </ProductEnquiry>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <p className="application-note">Application imagery is illustrative.</p>
-          </div>
         </section>
 
         <section className="section featured-section" id="featured" aria-labelledby="featured-heading">
           <div className="site-width">
             <h2 className="sr-only" id="featured-heading">Featured products</h2>
             <FeaturedProducts />
-          </div>
-        </section>
-
-        <section className="section enquiry-process" id="enquiry-process" aria-labelledby="process-heading">
-          <div className="site-width">
-            <div className="secondary-heading">
-              <p className="section-kicker" data-reveal><Diamond aria-hidden="true" size={15} /> How to enquire</p>
-              <h2 id="process-heading" data-reveal-heading="section">From product selection to enquiry</h2>
-            </div>
-            <ol className="process-grid">
-              {enquirySteps.map(({ title, body, image, alt }, index) => (
-                <li className="process-step" key={title} data-reveal="industry">
-                  <div className="process-image image-shine">
-                    <Image src={image} alt={alt} fill sizes="(max-width: 640px) 92vw, (max-width: 800px) 46vw, 410px" />
-                  </div>
-                  <div className="process-copy">
-                    <span className="process-number" aria-hidden="true">0{index + 1}</span>
-                    <h3>{title}</h3>
-                    <p>{body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <div className="process-actions" data-reveal><a href="#contact" className="button button--white">Start an enquiry <ArrowUpRight size={17} aria-hidden="true" /></a></div>
           </div>
         </section>
 
@@ -294,17 +207,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        <aside className="site-width enquiry-band" aria-labelledby="enquiry-banner-heading">
-          <div className="enquiry-band-art" data-drift aria-hidden="true" />
-          <div className="enquiry-band-inner">
-            <div>
-              <h2 id="enquiry-banner-heading" data-reveal-heading>Looking for a specific material?</h2>
-              <p data-reveal>Tell us what you need, and we can discuss the available options.</p>
-            </div>
-            <a className="button button--white" href="#contact" data-reveal>Send an enquiry</a>
-          </div>
-        </aside>
 
         <section className="section site-width" id="contact" aria-labelledby="contact-heading">
           <div className="contact-grid">
@@ -342,19 +244,7 @@ export default function Home() {
         <div className="site-width">
           <div className="footer-top">
             <h2 id="footer-heading" data-reveal-heading="section">Let’s talk about your material requirements</h2>
-            <a className="footer-enquire" href="#contact" aria-label="Enquire now" data-reveal>
-              <svg className="footer-enquire-ring" viewBox="0 0 144 144" aria-hidden="true" focusable="false">
-                <defs>
-                  <path id="footer-enquiry-circle" d="M 72 14 A 58 58 0 1 1 72 130 A 58 58 0 1 1 72 14" />
-                </defs>
-                <text textAnchor="middle">
-                  {["12.5%", "37.5%", "62.5%", "87.5%"].map((offset) => (
-                    <textPath key={offset} href="#footer-enquiry-circle" startOffset={offset}>Enquire Now •</textPath>
-                  ))}
-                </text>
-              </svg>
-              <span className="footer-enquire-icon"><ArrowUpRight size={25} aria-hidden="true" /></span>
-            </a>
+            <EnquiryRing placement="footer" />
           </div>
           <div className="footer-grid">
             <div className="footer-about" data-reveal>
@@ -371,9 +261,8 @@ export default function Home() {
               <ul className="footer-link-list">
                 <li><a href="#about">About us</a></li>
                 <li><a href="#industries">Industries</a></li>
-                <li><a href="#applications">Material applications</a></li>
+                <li><a href="#products">Our products</a></li>
                 <li><a href="#featured">Featured products</a></li>
-                <li><a href="#enquiry-process">How to enquire</a></li>
                 <li><a href="#faq">FAQs</a></li>
               </ul>
             </nav>
@@ -383,7 +272,7 @@ export default function Home() {
                 {products.slice(0, 4).map(({ name }) => (
                   <li key={name}><ProductEnquiry product={name} className="footer-product-link">{name}</ProductEnquiry></li>
                 ))}
-                <li><a href="#products">Browse the catalogue</a></li>
+                <li><a href="/products/">Browse the catalogue</a></li>
               </ul>
             </nav>
             <div className="footer-column footer-contact" data-reveal>

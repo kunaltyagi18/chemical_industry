@@ -1,16 +1,11 @@
 "use client";
 
-import { ChevronDown, Clock3, Mail, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Clock3, Mail, Menu, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { company } from "../content";
 import { Brand } from "./brand";
 
-const productLinks = [
-  { label: "Product range", href: "#products" },
-  { label: "Featured products", href: "#featured" },
-];
-
-export function Header() {
+export function Header({ catalogue = false }: { catalogue?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -18,6 +13,8 @@ export function Header() {
   const productMenu = useRef<HTMLDivElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const productButton = useRef<HTMLButtonElement>(null);
+  const home = catalogue ? "/" : "#home";
+  const homeSection = (section: string) => `${catalogue ? "/" : ""}#${section}`;
 
   function closeMenus() {
     setMenuOpen(false);
@@ -25,13 +22,19 @@ export function Header() {
   }
 
   useEffect(() => {
+    const hero = document.querySelector(".hero");
     function updateHeader() {
-      setScrolled(window.scrollY > 52);
+      const headerBottom = nav.current?.getBoundingClientRect().bottom ?? 0;
+      setScrolled(hero ? hero.getBoundingClientRect().bottom <= headerBottom : window.scrollY > 0);
     }
 
     updateHeader();
     window.addEventListener("scroll", updateHeader, { passive: true });
-    return () => window.removeEventListener("scroll", updateHeader);
+    window.addEventListener("resize", updateHeader);
+    return () => {
+      window.removeEventListener("scroll", updateHeader);
+      window.removeEventListener("resize", updateHeader);
+    };
   }, []);
 
   useEffect(() => {
@@ -76,9 +79,9 @@ export function Header() {
           </div>
         </div>
       </div>
-      <header className={`site-header${scrolled ? " site-header--scrolled" : ""}`} ref={nav}>
+      <header className={`site-header${catalogue || scrolled ? " site-header--scrolled" : ""}`} ref={nav}>
         <div className="site-width nav-inner">
-          <div onClick={closeMenus}><Brand /></div>
+          <div onClick={closeMenus}><Brand href={home} /></div>
           <button
             type="button"
             className="mobile-toggle"
@@ -91,8 +94,8 @@ export function Header() {
             {menuOpen ? <X size={23} /> : <Menu size={23} />}
           </button>
           <nav className={`nav-links${menuOpen ? " nav-links--open" : ""}`} id="site-navigation" aria-label="Main navigation" data-lenis-prevent>
-            <a className="nav-mobile-home" href="#home" onClick={closeMenus}>Home</a>
-            <a href="#about" onClick={closeMenus}>About</a>
+            <a href={home} onClick={closeMenus}>Home</a>
+            <a href={homeSection("about")} onClick={closeMenus}>About</a>
             <div className="nav-products" ref={productMenu}>
               <button
                 type="button"
@@ -104,15 +107,16 @@ export function Header() {
                 Products <ChevronDown aria-hidden="true" size={15} />
               </button>
               <div className="nav-dropdown" id="product-navigation" hidden={!productsOpen}>
-                {productLinks.map((link) => <a key={link.href} href={link.href} onClick={closeMenus}>{link.label}</a>)}
+                <a href="/products/" aria-current={catalogue ? "page" : undefined} onClick={closeMenus}>Product range</a>
+                <a href={homeSection("featured")} onClick={closeMenus}>Featured products</a>
               </div>
             </div>
-            <a href="#industries" onClick={closeMenus}>Industries</a>
-            <a href="#faq" onClick={closeMenus}>FAQs</a>
+            <a href={homeSection("industries")} onClick={closeMenus}>Industries</a>
+            <a href={homeSection("faq")} onClick={closeMenus}>FAQs</a>
             <a href="#contact" onClick={closeMenus}>Contact</a>
             <a className="button button--white nav-mobile-cta" href="#contact" onClick={closeMenus}><Mail size={16} aria-hidden="true" /> Send an enquiry</a>
           </nav>
-          <a className="button button--white nav-cta" href="#contact" onClick={closeMenus}><Mail size={16} aria-hidden="true" /> Send an enquiry</a>
+          <a className="button nav-cta" href="#contact" onClick={closeMenus}>Send an enquiry <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
       </header>
     </>

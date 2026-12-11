@@ -38,7 +38,7 @@ export const products = [
   {
     name: "Titanium Dioxide",
     group: "Industrial chemicals",
-    note: "Anatase and rutile grades",
+    note: "Anatase / rutile",
     image: "/images/titanium.webp",
     packImage: "/images/pack-titanium.webp",
   },
@@ -52,14 +52,14 @@ export const products = [
   {
     name: "Magnesium Carbonate",
     group: "Industrial chemicals",
-    note: "Magnesium carbonate powder",
+    note: "Powder form",
     image: "/images/magnesium.webp",
     packImage: "/images/pack-magnesium.webp",
   },
   {
     name: "Zinc Stearate",
     group: "Additives & fillers",
-    note: "Also enquire about calcium and magnesium stearate",
+    note: "Calcium and magnesium stearates also listed",
     image: "/images/zinc.webp",
     packImage: "/images/pack-zinc.webp",
   },

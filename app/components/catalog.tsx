@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, ChevronDown, ChevronRight, FlaskConical } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Diamond, FlaskConical } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { additionalProducts, featuredProducts, groups, products, type Group } from "../content";
 
 export const productEvent = "pc:select-product";
-const groupEvent = "pc:select-group";
 
 export function ProductEnquiry({ product, className, children, label }: { product: string; className: string; children: React.ReactNode; label?: string }) {
   return (
@@ -18,74 +18,107 @@ export function ProductEnquiry({ product, className, children, label }: { produc
 
 export function CatalogLink({ group, children }: { group: Group; children: React.ReactNode }) {
   return (
-    <a href="#products" data-reveal onClick={() => window.dispatchEvent(new CustomEvent<Group>(groupEvent, { detail: group }))}>
+    <Link href={{ pathname: "/products/", query: { group } }} data-reveal>
       {children}
-    </a>
+    </Link>
+  );
+}
+
+function CatalogFilters({ group, onChange }: { group: Group; onChange: (group: Group) => void }) {
+  return (
+    <div className="catalog-filters" role="group" aria-label="Filter products">
+      {groups.map((item) => (
+        <button key={item} type="button" aria-pressed={item === group} onClick={() => onChange(item)}>
+          {item}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function ProductGallery() {
+  const [group, setGroup] = useState<Group>("All products");
+  const visibleProducts = group === "All products"
+    ? products.slice(0, 4)
+    : products.filter((product) => product.group === group);
+
+  return (
+    <>
+      <div className="product-gallery-heading">
+        <p className="section-kicker" data-reveal><Diamond size={15} aria-hidden="true" /> Our products</p>
+        <h2 id="products-heading" data-reveal-heading="section">Industrial materials for manufacturing</h2>
+      </div>
+      <CatalogFilters group={group} onChange={setGroup} />
+      <p role="status" className="sr-only">{visibleProducts.length} product cards shown</p>
+      <div className="product-gallery-grid">
+        {visibleProducts.map((product, index) => (
+          <article className="product-tile" key={product.name} data-reveal="industry" style={{ "--card-index": index } as React.CSSProperties}>
+            <ProductEnquiry product={product.name} className="product-tile-link" label={`Enquire about ${product.name}`}>
+              <div className="product-tile-photo image-shine">
+                <Image src={product.image} alt="" fill sizes="(max-width: 540px) 92vw, (max-width: 768px) 44vw, (max-width: 1220px) 22vw, 260px" />
+                <span className="product-tile-arrow" aria-hidden="true"><ArrowUpRight size={17} /></span>
+              </div>
+              <div className="product-tile-body">
+                <span className="product-tile-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <h3 className="product-tile-name">{product.name}</h3>
+                <p className="product-tile-description">{product.note}</p>
+              </div>
+            </ProductEnquiry>
+          </article>
+        ))}
+      </div>
+      <div className="catalog-view-all" data-reveal>
+        <Link className="button button--white" href="/products/">View all products <ArrowRight size={17} aria-hidden="true" /></Link>
+      </div>
+      <p className="product-gallery-note">Product imagery is illustrative.</p>
+    </>
   );
 }
 
 export function Catalog() {
   const [group, setGroup] = useState<Group>("All products");
-  const [showAll, setShowAll] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const visibleProducts = showAll
-    ? products.filter((product) => group === "All products" || product.group === group)
-    : products.slice(0, 4);
-  const showAdditional = showAll && group === "All products";
-
-  function toggleCatalogue() {
-    setShowAll(!showAll);
-    setGroup("All products");
-    setExpanded(!showAll);
-  }
+  const [expanded, setExpanded] = useState(true);
+  const visibleProducts = products.filter((product) => group === "All products" || product.group === group);
+  const showAdditional = group === "All products";
+  const imageSizes = "(max-width: 640px) 92vw, (max-width: 800px) 45vw, (min-width: 1200px) 520px, 33vw";
 
   useEffect(() => {
-    function selectGroup(event: Event) {
-      setGroup((event as CustomEvent<Group>).detail);
-      setShowAll(true);
-    }
-    window.addEventListener(groupEvent, selectGroup);
-    return () => window.removeEventListener(groupEvent, selectGroup);
+    const requestedGroup = new URLSearchParams(window.location.search).get("group");
+    const initialGroup = groups.find((item) => item === requestedGroup);
+    if (initialGroup) setGroup(initialGroup);
   }, []);
 
   return (
     <>
       <div className="catalog-heading">
         <div className="catalog-intro">
-          <h2 id="products-heading" data-reveal-heading>Our products</h2>
-          <p data-reveal>Mineral powders, industrial chemicals, and additives for manufacturing. Select a product to start an enquiry.</p>
+          <h1 id="products-heading">Product catalogue</h1>
+          <p>Mineral powders, industrial chemicals, and additives for manufacturing. Select a product to start an enquiry.</p>
         </div>
-        <button className="button button--outline catalog-toggle" type="button" aria-expanded={showAll} aria-controls="catalogue-view" onClick={toggleCatalogue} data-reveal>
-          {showAll ? "Show fewer products" : "View all products"}<ChevronDown size={16} aria-hidden="true" />
-        </button>
       </div>
-      <div id="catalogue-view">
-        {showAll && (
-          <div className="catalog-filters" role="group" aria-label="Filter products">
-            {groups.map((item) => (
-              <button key={item} type="button" aria-pressed={item === group} onClick={() => setGroup(item)}>{item}</button>
-            ))}
-          </div>
-        )}
+      <div>
+        <CatalogFilters group={group} onChange={setGroup} />
         <p role="status" className="sr-only">{visibleProducts.length} product cards shown</p>
         <div className="product-grid">
           {visibleProducts.map((product, index) => (
-            <article className="product-card" key={product.name} data-reveal style={{ "--card-index": index } as React.CSSProperties}>
+            <article className="product-card" key={product.name} data-reveal="industry" style={{ "--card-index": index } as React.CSSProperties}>
               <ProductEnquiry product={product.name} className="product-card-link" label={`Enquire about ${product.name}`}>
                 <div className="product-image image-shine">
-                  <Image src={product.packImage} alt="" fill sizes="(max-width: 380px) 90vw, (max-width: 800px) 46vw, (max-width: 960px) 30vw, 320px" />
+                  <Image src={product.image} alt="" fill sizes={imageSizes} />
                 </div>
-                <span className="product-card-action" aria-hidden="true"><ArrowUpRight size={19} /></span>
                 <div className="product-body">
+                  <span className="product-badge" aria-hidden="true"><ArrowUpRight size={23} /></span>
                   <h3>{product.name}</h3>
+                  <p className="product-group">{product.group}</p>
                   <p className="product-note">{product.note}</p>
+                  <span className="product-card-action">Enquire</span>
                 </div>
               </ProductEnquiry>
             </article>
           ))}
         </div>
         <div className="catalog-bottom">
-          <p>Packaging images are illustrative.</p>
+          <p>Product imagery is illustrative.</p>
           {showAdditional && (
             <button className="button button--outline" type="button" aria-expanded={expanded} aria-controls="additional-products" onClick={() => setExpanded(!expanded)}>
               {expanded ? "Hide additional products" : "View additional products"} <ChevronDown size={17} aria-hidden="true" />
