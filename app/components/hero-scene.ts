@@ -3,6 +3,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const sceneWidth = 1672;
 const sceneHeight = 941;
+const mobileCrop = { left: 727, sourceWidth: 925, width: 720, height: 732 };
 
 // Crop positions of the four silhouettes in the original photograph, back to front.
 const pieces = [
@@ -18,10 +19,17 @@ function loadImage(source: string) {
   return image.decode().then(() => image);
 }
 
-export function setupHeroScene(hero: HTMLElement) {
+export function setupHeroScene(hero: HTMLElement, compact: boolean) {
   const canvas = hero.querySelector<HTMLCanvasElement>(".hero-canvas");
   const context = canvas?.getContext("2d", { alpha: false });
   if (!canvas || !context) return;
+
+  const width = compact ? mobileCrop.width : sceneWidth;
+  const height = compact ? mobileCrop.height : sceneHeight;
+  const scale = compact ? width / mobileCrop.sourceWidth : 1;
+  const offsetX = compact ? -mobileCrop.left * scale : 0;
+  canvas.width = width;
+  canvas.height = height;
 
   let disposed = false;
   let render: (() => void) | undefined;
@@ -36,17 +44,22 @@ export function setupHeroScene(hero: HTMLElement) {
     trigger: hero,
     animation,
     start: "top top",
-    end: () => `+=${Math.round(gsap.utils.clamp(690, 1120, window.innerHeight * 1.24))}`,
+    end: () => {
+      const distance = compact
+        ? gsap.utils.clamp(250, 390, hero.offsetHeight * 0.48)
+        : gsap.utils.clamp(690, 1120, window.innerHeight * 1.24);
+      return `+=${Math.round(distance)}`;
+    },
     pin: true,
-    scrub: 0.24,
+    scrub: compact ? 0.16 : 0.24,
     anticipatePin: 1,
     refreshPriority: 1,
   });
 
   // The poster remains visible until the full scene can be drawn, including on load failure.
   void Promise.all([
-    loadImage("/images/hero-lab-plate.webp"),
-    loadImage("/images/hero-lab.webp"),
+    loadImage(compact ? "/images/hero-lab-mobile-plate.webp" : "/images/hero-lab-plate.webp"),
+    loadImage(compact ? "/images/hero-lab-mobile.webp" : "/images/hero-lab.webp"),
     ...pieces.map(({ file }) => loadImage(`/images/hero-lab-${file}.webp`)),
   ]).then(([plate, photograph, ...images]) => {
     if (disposed) return;
@@ -54,12 +67,14 @@ export function setupHeroScene(hero: HTMLElement) {
     render = () => {
       const { progress } = position;
       if (progress >= 0.99) {
-        context.drawImage(photograph, 0, 0, sceneWidth, sceneHeight);
+        context.drawImage(photograph, 0, 0, width, height);
         return;
       }
 
-      context.drawImage(plate, 0, 0, sceneWidth, sceneHeight);
+      context.drawImage(plate, 0, 0, width, height);
 
+      context.save();
+      context.setTransform(scale, 0, 0, scale, offsetX, 0);
       pieces.forEach((piece, index) => {
         if (progress <= piece.start) return;
 
@@ -88,12 +103,13 @@ export function setupHeroScene(hero: HTMLElement) {
         context.drawImage(images[index], -piece.width / 2, -piece.height, piece.width, piece.height);
         context.restore();
       });
+      context.restore();
 
       // Finish on the original photo so the real reflections and table shadows line up exactly.
       if (progress > 0.88) {
         context.save();
         context.globalAlpha = gsap.utils.clamp(0, 1, (progress - 0.88) / 0.11);
-        context.drawImage(photograph, 0, 0, sceneWidth, sceneHeight);
+        context.drawImage(photograph, 0, 0, width, height);
         context.restore();
       }
     };

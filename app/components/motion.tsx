@@ -10,12 +10,14 @@ import { setupHeroScene } from "./hero-scene";
 export function Motion() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger, SplitText);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     const media = gsap.matchMedia();
 
-    media.add("(min-width: 960px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
-      const hero = document.querySelector<HTMLElement>(".hero");
-      if (hero) return setupHeroScene(hero);
-    });
+    const hero = document.querySelector<HTMLElement>(".hero");
+    if (hero) {
+      media.add("(max-width: 640px) and (prefers-reduced-motion: no-preference)", () => setupHeroScene(hero, true));
+      media.add("(width > 640px) and (prefers-reduced-motion: no-preference)", () => setupHeroScene(hero, false));
+    }
 
     media.add("(prefers-reduced-motion: no-preference)", (context) => {
       const lenis = new Lenis({ lerp: 0.11, smoothWheel: true });

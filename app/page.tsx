@@ -39,8 +39,9 @@ export default function Home() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-media" aria-hidden="true">
             <picture className="hero-static-picture">
-              <source media="(min-width: 960px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)" srcSet="/images/hero-lab-plate.webp" />
+              <source media="(max-width: 640px) and (prefers-reduced-motion: no-preference)" srcSet="/images/hero-lab-mobile-plate.webp" />
               <source media="(max-width: 640px)" srcSet="/images/hero-lab-mobile.webp" />
+              <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/hero-lab-plate.webp" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/hero-lab.webp" alt="" width={1672} height={941} fetchPriority="high" />
             </picture>
